@@ -1,0 +1,1 @@
+Fixed a crash when sharing a banner link or opening one in the Overlay before granting permission to display over other apps.
