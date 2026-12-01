@@ -1,0 +1,25 @@
+name: Overlay PR CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test unsigned Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      # The GitHub-hosted Ubuntu runner includes Android SDK 36.
+      - name: Build unsigned release APK and run JVM tests
+        run: ./gradlew --no-daemon assembleRelease testReleaseUnitTest
