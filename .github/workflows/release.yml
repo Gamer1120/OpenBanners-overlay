@@ -39,11 +39,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'  # same major JDK as the F-Droid buildserver (reproducible builds)
           cache: gradle
+          problem-matcher: true
 
       - name: Restore signing key
         env:
