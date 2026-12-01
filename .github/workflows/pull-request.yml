@@ -20,7 +20,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Android SDK 36
-        run: sdkmanager 'platforms;android-36'
+      # The GitHub-hosted Ubuntu runner includes Android SDK 36.
       - name: Build unsigned release APK and run JVM tests
         run: ./gradlew --no-daemon assembleRelease testReleaseUnitTest
