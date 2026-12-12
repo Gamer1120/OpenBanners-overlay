@@ -97,6 +97,7 @@ public class SettingsBackupTest {
             "layout_export", "layout_import", "openbanners_backup", "openbanners_restore", // actions
             "notification_progress", "notification_step_in_range", // open Android's notification settings
             "bannergress_links_status", // shows the state of bannergress_links
+            "fieldtrip_links_status", // shows the state of fieldtrip_links
             "licenses", "privacy", "source", // links
             "version"); // shows the installed version
 

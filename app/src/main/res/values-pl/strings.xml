@@ -146,6 +146,10 @@
     <string name="links_setup_later">Później</string>
     <string name="links_no_browser">Nie znaleziono przeglądarki do otwarcia linku</string>
     <string name="links_settings_missing">Nie udało się otworzyć ustawień Androida</string>
+    <string name="preferences_fieldtrip_links">Pomijaj strony Field Trip</string>
+    <string name="preferences_fieldtrip_links_summary">Dotknięcie punktu Field Trip w Ingress nie otwiera już przeglądarki, gdy trwa banner.</string>
+    <string name="links_fieldtrip_setup_message">Android musi raz dostać twoją zgodę, zanim ta aplikacja będzie mogła otwierać linki fieldtripper.com. Na następnym ekranie dotknij „Dodaj link”, zaznacz fieldtripper.com i www.fieldtripper.com, a potem dotknij „Dodaj”.</string>
+    <string name="fieldtrip_skipped">Pominięto stronę Field Trip</string>
     <string name="preferences_ingress_only_grant">Zezwól OpenBanners Overlay na dostęp do danych o użyciu, aby wiedział, kiedy Ingress jest na wierzchu</string>
     <string name="preferences_account_backup">Kopia zapasowa OpenBanners</string>
     <string name="preferences_backup">Kopia zapasowa w OpenBanners</string>

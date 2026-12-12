@@ -79,6 +79,30 @@
             </intent-filter>
         </activity>
 
+        <!-- Settings → Links → Skip Field Trip pages: while a banner runs, Field Trip waypoint pages tapped in Ingress
+             don't open the browser. Disabled until the user turns it on (no autoVerify: fieldtripper.com isn't ours,
+             Android 12+ needs the user's OK under "Open by default"). Empty taskAffinity: never pulls this app's
+             task forward over Ingress. -->
+        <activity
+            android:name=".FieldTripLinkActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter tools:ignore="AppLinkWarning">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+                <data android:host="www.fieldtripper.com" />
+                <data android:host="fieldtripper.com" />
+                <data android:pathPrefix="/c/" />
+            </intent-filter>
+        </activity>
+
         <!-- Settings → Back up to / Restore from OpenBanners: openbanners.org/overlay/connect sends the one-time code
              back as openbanners-overlay://link?code=…&state=… (see OpenBannersAccount). -->
         <activity

@@ -147,6 +147,10 @@
     <string name="links_setup_later">稍后</string>
     <string name="links_no_browser">未找到可打开此链接的浏览器</string>
     <string name="links_settings_missing">无法打开 Android 设置</string>
+    <string name="preferences_fieldtrip_links">跳过 Field Trip 页面</string>
+    <string name="preferences_fieldtrip_links_summary">横幅进行期间，在 Ingress 中点按 Field Trip 路径点将不再打开浏览器。</string>
+    <string name="links_fieldtrip_setup_message">本应用打开 fieldtripper.com 链接前，需要你在 Android 中确认一次。在下一个界面中，点按“添加链接”，勾选 fieldtripper.com 和 www.fieldtripper.com，然后点按“添加”。</string>
+    <string name="fieldtrip_skipped">已跳过 Field Trip 页面</string>
     <string name="preferences_ingress_only_grant">为 OpenBanners Overlay 授予“使用情况访问权限”，以便它知道 Ingress 何时在前台</string>
     <string name="preferences_account_backup">OpenBanners 备份</string>
     <string name="preferences_backup">备份到 OpenBanners</string>

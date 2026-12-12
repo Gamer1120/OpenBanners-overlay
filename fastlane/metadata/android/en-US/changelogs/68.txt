@@ -1,0 +1,1 @@
+New: optional setting (Settings → Links) to skip Field Trip pages from Ingress while a banner runs.

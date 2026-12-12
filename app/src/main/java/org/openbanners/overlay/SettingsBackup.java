@@ -98,7 +98,8 @@ final class SettingsBackup {
                     Passphrases.SOURCE_NONE, Passphrases.SOURCE_MISSION_NUMBER, Passphrases.SOURCE_OPENBANNERS),
             new Setting(PassphraseSettings.FALLBACK, Kind.BOOLEAN, false),
             new Setting(PassphraseSettings.AUTO_COPY, Kind.BOOLEAN, false),
-            new Setting("bannergress_links", Kind.BOOLEAN, false)));
+            new Setting("bannergress_links", Kind.BOOLEAN, false),
+            new Setting("fieldtrip_links", Kind.BOOLEAN, false)));
 
     private SettingsBackup() {
     }

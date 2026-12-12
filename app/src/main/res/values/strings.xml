@@ -160,6 +160,10 @@
     <string name="links_setup_later">Later</string>
     <string name="links_no_browser">No browser found to open the link</string>
     <string name="links_settings_missing">Couldn\'t open Android settings</string>
+    <string name="preferences_fieldtrip_links">Skip Field Trip pages</string>
+    <string name="preferences_fieldtrip_links_summary">Tapping a Field Trip waypoint in Ingress no longer opens the browser while a banner is running.</string>
+    <string name="links_fieldtrip_setup_message">Android needs your OK once before this app may open fieldtripper.com links. On the next screen, tap \"Add link\", tick fieldtripper.com and www.fieldtripper.com, and tap \"Add\".</string>
+    <string name="fieldtrip_skipped">Field Trip page skipped</string>
     <string name="preferences_ingress_only_grant">Allow Usage access for OpenBanners Overlay, so it can see when Ingress is in front</string>
     <string name="preferences_account_backup">OpenBanners backup</string>
     <string name="preferences_backup">Back up to OpenBanners</string>

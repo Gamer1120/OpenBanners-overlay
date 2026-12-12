@@ -127,6 +127,29 @@ public class SettingsActivity extends AppCompatActivity {
             updatePermissionSwitches();
             updateIngressOnlySummary();
             reconcileBannergressLinks();
+            reconcileFieldTripLinks();
+        }
+
+        /** Like {@link #reconcileBannergressLinks()}, for Settings → Links → Skip Field Trip pages. */
+        private void reconcileFieldTripLinks() {
+            SwitchPreferenceCompat preference = findPreference(getString(R.string.fieldtrip_links));
+            Preference status = findPreference(getString(R.string.fieldtrip_links_status));
+            if (preference == null || status == null) return;
+            try {
+                FieldTripLinkActivity.setEnabled(requireContext(), preference.isChecked());
+            } catch (RuntimeException ignored) {
+                // Leave it; the switch still shows the user's choice.
+            }
+            updateFieldTripLinksStatus(preference.isChecked(), status);
+        }
+
+        private void updateFieldTripLinksStatus(boolean on, Preference status) {
+            boolean show = on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+            status.setVisible(show);
+            if (show) {
+                status.setSummary(FieldTripLinkActivity.isLinkHandlingApproved(requireContext())
+                        ? R.string.links_status_active : R.string.links_status_not_set_up);
+            }
         }
 
         /**
@@ -155,10 +178,10 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         /** Android 12+ only lets an app open web links after the user allows it under "Open by default". */
-        private void showLinkSetupDialog() {
+        private void showLinkSetupDialog(int message) {
             new AlertDialog.Builder(requireContext())
                     .setTitle(R.string.links_setup_title)
-                    .setMessage(R.string.links_setup_message)
+                    .setMessage(message)
                     .setPositiveButton(R.string.links_setup_open, (d, w) -> BannergressLinkActivity.openLinkSettings(requireContext()))
                     .setNegativeButton(R.string.links_setup_later, null)
                     .show();
@@ -276,11 +299,33 @@ public class SettingsActivity extends AppCompatActivity {
                 updateBannergressLinksStatus(on, bannergressLinksStatus);
                 if (on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                         && !BannergressLinkActivity.isLinkHandlingApproved(requireContext())) {
-                    showLinkSetupDialog();
+                    showLinkSetupDialog(R.string.links_setup_message);
                 }
                 return true;
             });
             bannergressLinksStatus.setOnPreferenceClickListener(p -> {
+                BannergressLinkActivity.openLinkSettings(requireContext());
+                return true;
+            });
+
+            SwitchPreferenceCompat fieldTripLinksPreference = findPreference(getString(R.string.fieldtrip_links));
+            Preference fieldTripLinksStatus = findPreference(getString(R.string.fieldtrip_links_status));
+            assert fieldTripLinksPreference != null && fieldTripLinksStatus != null;
+            fieldTripLinksPreference.setOnPreferenceChangeListener((p, newValue) -> {
+                boolean on = Boolean.TRUE.equals(newValue);
+                try {
+                    FieldTripLinkActivity.setEnabled(requireContext(), on);
+                } catch (RuntimeException e) {
+                    return false;
+                }
+                updateFieldTripLinksStatus(on, fieldTripLinksStatus);
+                if (on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && !FieldTripLinkActivity.isLinkHandlingApproved(requireContext())) {
+                    showLinkSetupDialog(R.string.links_fieldtrip_setup_message);
+                }
+                return true;
+            });
+            fieldTripLinksStatus.setOnPreferenceClickListener(p -> {
                 BannergressLinkActivity.openLinkSettings(requireContext());
                 return true;
             });
