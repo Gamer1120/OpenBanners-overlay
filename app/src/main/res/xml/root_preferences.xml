@@ -293,6 +293,18 @@
             app:persistent="false"
             app:title="@string/preferences_bannergress_links_status" />
 
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="@string/fieldtrip_links"
+            app:summary="@string/preferences_fieldtrip_links_summary"
+            app:title="@string/preferences_fieldtrip_links" />
+
+        <Preference
+            app:isPreferenceVisible="false"
+            app:key="@string/fieldtrip_links_status"
+            app:persistent="false"
+            app:title="@string/preferences_bannergress_links_status" />
+
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/preferences_about">

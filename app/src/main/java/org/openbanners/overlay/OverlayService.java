@@ -51,6 +51,13 @@ public class OverlayService extends Service {
 
     /** "Only show over Ingress": checks which app is in front once a second. */
     private static final long FOREGROUND_CHECK_MILLIS = 1_000;
+
+    /** Whether the overlay card (a banner) is on screen; read by {@link FieldTripLinkActivity}. Main thread writes. */
+    private static volatile boolean overlayShown;
+
+    static boolean isOverlayShown() {
+        return overlayShown;
+    }
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ForegroundApp foregroundApp;
     private boolean overlayHidden;
@@ -219,6 +226,7 @@ public class OverlayService extends Service {
                 intent.getBooleanExtra(MainActivity.EXTRA_AUTOSTART, false),
                 intent.getIntExtra(MainActivity.EXTRA_START_MISSION, 0),
                 DeepLink.safeOrigin(intent.getStringExtra(MainActivity.EXTRA_ORIGIN)));
+        overlayShown = true;
         setCardChangedListener();
     }
 
@@ -230,6 +238,7 @@ public class OverlayService extends Service {
     }
 
     private void removeOverlay() {
+        overlayShown = false;
         if (routeStripView != null) {
             routeStripView.remove();
             routeStripView = null;

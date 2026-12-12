@@ -146,6 +146,10 @@
     <string name="links_setup_later">Пізніше</string>
     <string name="links_no_browser">Не знайдено браузера, щоб відкрити посилання</string>
     <string name="links_settings_missing">Не вдалося відкрити налаштування Android</string>
+    <string name="preferences_fieldtrip_links">Пропускати сторінки Field Trip</string>
+    <string name="preferences_fieldtrip_links_summary">Натискання на точку Field Trip в Ingress більше не відкриває браузер, поки триває банер.</string>
+    <string name="links_fieldtrip_setup_message">Android один раз потребує твоєї згоди, перш ніж цей застосунок зможе відкривати посилання fieldtripper.com. На наступному екрані торкнись «Додати посилання», познач fieldtripper.com і www.fieldtripper.com і торкнись «Додати».</string>
+    <string name="fieldtrip_skipped">Сторінку Field Trip пропущено</string>
     <string name="preferences_ingress_only_grant">Надай OpenBanners Overlay «Доступ до історії використання», щоб він бачив, коли Ingress на екрані</string>
     <string name="preferences_account_backup">Резервна копія OpenBanners</string>
     <string name="preferences_backup">Зберегти копію в OpenBanners</string>

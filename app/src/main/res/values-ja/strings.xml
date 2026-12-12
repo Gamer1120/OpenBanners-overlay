@@ -146,6 +146,10 @@
     <string name="links_setup_later">後で</string>
     <string name="links_no_browser">リンクを開くブラウザが見つかりません</string>
     <string name="links_settings_missing">Android の設定を開けませんでした</string>
+    <string name="preferences_fieldtrip_links">Field Trip のページをスキップ</string>
+    <string name="preferences_fieldtrip_links_summary">バナーの進行中は、Ingress で Field Trip のウェイポイントをタップしてもブラウザが開かなくなります。</string>
+    <string name="links_fieldtrip_setup_message">このアプリが fieldtripper.com のリンクを開くには、一度だけ Android での許可が必要です。次の画面で「リンクを追加」をタップし、fieldtripper.com と www.fieldtripper.com にチェックを入れて「追加」をタップしてください。</string>
+    <string name="fieldtrip_skipped">Field Trip のページをスキップしました</string>
     <string name="preferences_ingress_only_grant">Ingress が前面にあるときを検出できるよう、OpenBanners Overlay に「使用状況へのアクセス」を許可してください</string>
     <string name="preferences_account_backup">OpenBanners バックアップ</string>
     <string name="preferences_backup">OpenBanners にバックアップ</string>

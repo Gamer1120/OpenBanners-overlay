@@ -146,6 +146,10 @@
     <string name="links_setup_later">Později</string>
     <string name="links_no_browser">Nebyl nalezen prohlížeč pro otevření odkazu</string>
     <string name="links_settings_missing">Nastavení Androidu se nepodařilo otevřít</string>
+    <string name="preferences_fieldtrip_links">Přeskakovat stránky Field Trip</string>
+    <string name="preferences_fieldtrip_links_summary">Klepnutí na bod Field Trip v Ingressu už neotevře prohlížeč, dokud běží banner.</string>
+    <string name="links_fieldtrip_setup_message">Android potřebuje jednou tvůj souhlas, než tato aplikace bude moct otevírat odkazy fieldtripper.com. Na další obrazovce klepni na „Přidat odkaz“, zaškrtni fieldtripper.com a www.fieldtripper.com a klepni na „Přidat“.</string>
+    <string name="fieldtrip_skipped">Stránka Field Trip přeskočena</string>
     <string name="preferences_ingress_only_grant">Povol aplikaci OpenBanners Overlay přístup k údajům o využití, aby poznala, kdy je Ingress v popředí</string>
     <string name="preferences_account_backup">Záloha OpenBanners</string>
     <string name="preferences_backup">Zálohovat na OpenBanners</string>

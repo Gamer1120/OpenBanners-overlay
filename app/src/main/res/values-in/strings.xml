@@ -147,6 +147,10 @@
     <string name="links_setup_later">Nanti</string>
     <string name="links_no_browser">Tidak ada browser untuk membuka link ini</string>
     <string name="links_settings_missing">Setelan Android tidak bisa dibuka</string>
+    <string name="preferences_fieldtrip_links">Lewati halaman Field Trip</string>
+    <string name="preferences_fieldtrip_links_summary">Mengetuk waypoint Field Trip di Ingress tidak lagi membuka browser selama banner sedang berjalan.</string>
+    <string name="links_fieldtrip_setup_message">Android perlu persetujuanmu sekali sebelum aplikasi ini boleh membuka link fieldtripper.com. Di layar berikutnya, ketuk \"Tambahkan link\", centang fieldtripper.com dan www.fieldtripper.com, lalu ketuk \"Tambahkan\".</string>
+    <string name="fieldtrip_skipped">Halaman Field Trip dilewati</string>
     <string name="preferences_ingress_only_grant">Izinkan Akses penggunaan untuk OpenBanners Overlay, agar aplikasi ini tahu kapan Ingress sedang di depan</string>
     <string name="preferences_account_backup">Cadangan OpenBanners</string>
     <string name="preferences_backup">Cadangkan ke OpenBanners</string>

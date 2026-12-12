@@ -28,7 +28,7 @@ public class BannergressLinkActivity extends Activity {
         super.onCreate(savedInstanceState);
         try {
             String link = getIntent() == null ? null : getIntent().getDataString();
-            String browser = sourceBrowser();
+            String browser = sourceBrowser(this);
             if (browser != null) {
                 // Tapped in a browser (e.g. "View on Bannergress" on openbanners.org, or browsing Bannergress):
                 // leave it alone and open the original link in that browser.
@@ -49,8 +49,8 @@ public class BannergressLinkActivity extends Activity {
      * The browser the link was tapped in (see {@link LinkSource}): its package, {@link LinkSource#UNKNOWN_BROWSER},
      * or null when the link came from another app.
      */
-    private String sourceBrowser() {
-        Intent intent = getIntent();
+    static String sourceBrowser(Activity activity) {
+        Intent intent = activity.getIntent();
         String appId = null;
         try {
             appId = intent == null ? null : intent.getStringExtra(LinkSource.EXTRA_APPLICATION_ID);
@@ -59,12 +59,12 @@ public class BannergressLinkActivity extends Activity {
         }
         Uri referrer = null;
         try {
-            referrer = getReferrer();
+            referrer = activity.getReferrer();
         } catch (RuntimeException ignored) {
             // bad extras: treat as absent
         }
-        return LinkSource.browserPackage(referrer == null ? null : referrer.toString(), appId, getPackageName(),
-                pkg -> isBrowser(this, pkg));
+        return LinkSource.browserPackage(referrer == null ? null : referrer.toString(), appId, activity.getPackageName(),
+                pkg -> isBrowser(activity, pkg));
     }
 
     /** Whether {@code pkg} opens ordinary https web pages (a browser). */
@@ -155,6 +155,11 @@ public class BannergressLinkActivity extends Activity {
      * default). Always true before Android 12, where Android asks on the first tap instead.
      */
     static boolean isLinkHandlingApproved(Context context) {
+        return isLinkHandlingApproved(context, "bannergress.com");
+    }
+
+    /** Android 12+: whether the user allowed this app to open links to {@code hostName}; always true before 12. */
+    static boolean isLinkHandlingApproved(Context context, String hostName) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true;
         try {
             DomainVerificationManager manager = context.getSystemService(DomainVerificationManager.class);
@@ -162,7 +167,7 @@ public class BannergressLinkActivity extends Activity {
             DomainVerificationUserState state = manager.getDomainVerificationUserState(context.getPackageName());
             if (state == null || !state.isLinkHandlingAllowed()) return false;
             Map<String, Integer> hosts = state.getHostToStateMap();
-            Integer host = hosts.get("bannergress.com");
+            Integer host = hosts.get(hostName);
             return host != null && (host == DomainVerificationUserState.DOMAIN_STATE_SELECTED
                     || host == DomainVerificationUserState.DOMAIN_STATE_VERIFIED);
         } catch (PackageManager.NameNotFoundException | RuntimeException e) {
