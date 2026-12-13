@@ -180,6 +180,8 @@
         <item quantity="other">%d 項此版本無法使用的設定將維持預設值。</item>
     </plurals>
     <string name="restore_route_map_note">在你再次確認安全須知之前，路線地圖會維持關閉。</string>
+    <string name="restore_permission_note">還原後，Android 會要求這些設定所需的權限。</string>
+    <string name="restore_stayed_off">仍維持關閉：%1$s</string>
     <string name="restore_action">還原</string>
     <string name="restore_done">已還原設定。</string>
     <string name="value_on">開啟</string>

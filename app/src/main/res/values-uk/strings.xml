@@ -185,6 +185,8 @@
         <item quantity="other">%d налаштування, які ця версія не може використати, залишаються типовими.</item>
     </plurals>
     <string name="restore_route_map_note">Мапа маршруту залишається вимкненою, доки ти знову не підтвердиш пункти безпеки.</string>
+    <string name="restore_permission_note">Після відновлення Android попросить дозволи, потрібні цим налаштуванням.</string>
+    <string name="restore_stayed_off">Залишилися вимкненими: %1$s</string>
     <string name="restore_action">Відновити</string>
     <string name="restore_done">Налаштування відновлено.</string>
     <string name="value_on">Увімк.</string>

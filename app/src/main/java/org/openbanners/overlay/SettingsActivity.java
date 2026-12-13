@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.SpannableString;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.content.DialogInterface;
 import android.widget.Button;
@@ -27,6 +28,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -59,6 +61,16 @@ public class SettingsActivity extends AppCompatActivity {
         return registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
             SettingsFragment settingsFragment = ((SettingsFragment) getSupportFragmentManager().findFragmentById(R.id.settings));
             boolean granted = isGranted || (key == R.string.location_enable && LocationPermission.granted(this));
+            // Asked by a backup restore (SettingsFragment.continueRestore): note a refusal and go on with the restore.
+            boolean forRestore = getString(key).equals(getIntent().getStringExtra(EXTRA_RESTORE_WAITING));
+            if (forRestore) {
+                getIntent().removeExtra(EXTRA_RESTORE_WAITING);
+                if (!granted) SettingsFragment.addStayedOff(getIntent(), getString(key));
+                getWindow().getDecorView().post(() -> {
+                    SettingsFragment fragment = (SettingsFragment) getSupportFragmentManager().findFragmentById(R.id.settings);
+                    if (fragment != null && fragment.isAdded()) fragment.continueRestore();
+                });
+            }
             if (granted) {
                 assert settingsFragment != null;
                 SwitchPreferenceCompat preference = settingsFragment.findPreference(getString(key));
@@ -67,7 +79,7 @@ public class SettingsActivity extends AppCompatActivity {
                 preference.setEnabled(false);
                 // A running overlay picks the permission up now (location foreground service, location updates).
                 StateManager.updateState(state -> state);
-            } else if (!shouldShowRequestPermissionRationale(permission)) {
+            } else if (!forRestore && !shouldShowRequestPermissionRationale(permission)) {
                 // Denied for good (or "Don't allow" twice): Android no longer asks, so point to the app's settings.
                 Toast.makeText(this, R.string.permission_denied_open_settings, Toast.LENGTH_LONG).show();
                 try {
@@ -107,6 +119,20 @@ public class SettingsActivity extends AppCompatActivity {
     /** Set after importing a layout that wanted the route map on: confirm the safety points first. */
     static final String EXTRA_SHOW_ROUTE_DISCLAIMER = "org.openbanners.overlay.SHOW_ROUTE_DISCLAIMER";
 
+    /*
+     * What's left of a backup restore, kept in the intent so it survives the recreate after restoring (and a language
+     * change or rotation): permissions to ask for, then the route map safety confirmation, then the line saying
+     * what stayed off. See SettingsFragment.continueRestore.
+     */
+    /** Keys of permission switches still to ask Android for, in order. */
+    static final String EXTRA_RESTORE_PERMISSIONS = "org.openbanners.overlay.RESTORE_PERMISSIONS";
+    /** The key of the permission switch Android is asking about now. */
+    static final String EXTRA_RESTORE_WAITING = "org.openbanners.overlay.RESTORE_WAITING";
+    /** The backup turns the route map on: confirm its safety points before it does. */
+    static final String EXTRA_RESTORE_ROUTE_MAP = "org.openbanners.overlay.RESTORE_ROUTE_MAP";
+    /** Keys left off (permission denied, confirmation declined); its presence means a restore is in progress. */
+    static final String EXTRA_RESTORE_STAYED_OFF = "org.openbanners.overlay.RESTORE_STAYED_OFF";
+
     public static class SettingsFragment extends PreferenceFragmentCompat {
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -118,6 +144,12 @@ public class SettingsActivity extends AppCompatActivity {
             wrapTitles(getPreferenceScreen());
 
             updatePreferences();
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            view.post(this::continueRestore); // after restoring, the screen is recreated: go on from here
         }
 
         @Override
@@ -503,6 +535,7 @@ public class SettingsActivity extends AppCompatActivity {
             if (!plan.unknown.isEmpty()) message.append("\n\n").append(getResources().getQuantityString(R.plurals.restore_skipped_newer, plan.unknown.size(), plan.unknown.size()));
             if (!plan.invalid.isEmpty()) message.append("\n\n").append(getResources().getQuantityString(R.plurals.restore_invalid, plan.invalid.size(), plan.invalid.size()));
             boolean routeMapOn = Boolean.TRUE.equals(plan.values.get(getString(R.string.route_strip_enable)));
+            if (!plan.permissions.isEmpty()) message.append("\n\n").append(getString(R.string.restore_permission_note));
             if (routeMapOn && !RouteDisclaimer.isAccepted(requireContext(), preferences)) {
                 message.append("\n\n").append(getString(R.string.restore_route_map_note));
             }
@@ -521,7 +554,71 @@ public class SettingsActivity extends AppCompatActivity {
         private Map<String, Object> storedSettings() {
             Map<String, Object> stored = new java.util.HashMap<>(PreferenceManager.getDefaultSharedPreferences(requireContext()).getAll());
             stored.put(AppLanguage.KEY, AppLanguage.current(requireContext()));
+            // The permission switches aren't stored: they show what Android allows.
+            for (SettingsBackup.Setting permission : SettingsBackup.PERMISSIONS) stored.put(permission.key, permissionAllowed(permission.key));
             return stored;
+        }
+
+        private boolean permissionAllowed(String key) {
+            if (getString(R.string.location_enable).equals(key)) return LocationPermission.granted(requireContext());
+            return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                    || requireContext().checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+
+        static void addStayedOff(Intent intent, String key) {
+            ArrayList<String> off = intent.getStringArrayListExtra(EXTRA_RESTORE_STAYED_OFF);
+            if (off == null) off = new ArrayList<>();
+            if (!off.contains(key)) off.add(key);
+            intent.putStringArrayListExtra(EXTRA_RESTORE_STAYED_OFF, off);
+        }
+
+        private boolean restoreDialogShowing;
+
+        /**
+         * The rest of a restore, one step at a time: ask Android for each permission the backup had (through the
+         * switch's own request, see registerSwitchEnabler, which calls this again), then the route map's safety
+         * confirmation, then one line with what stayed off. Does nothing without a restore in progress.
+         */
+        void continueRestore() {
+            if (!isAdded() || restoreDialogShowing) return;
+            Intent intent = requireActivity().getIntent();
+            if (!intent.hasExtra(EXTRA_RESTORE_STAYED_OFF) || intent.hasExtra(EXTRA_RESTORE_WAITING)) return;
+            ArrayList<String> permissions = intent.getStringArrayListExtra(EXTRA_RESTORE_PERMISSIONS);
+            while (permissions != null && !permissions.isEmpty()) {
+                String key = permissions.remove(0);
+                intent.putStringArrayListExtra(EXTRA_RESTORE_PERMISSIONS, permissions);
+                if (permissionAllowed(key)) continue;
+                SettingsActivity activity = (SettingsActivity) requireActivity();
+                intent.putExtra(EXTRA_RESTORE_WAITING, key);
+                if (getString(R.string.location_enable).equals(key)) {
+                    activity.locationEnabler.launch(Manifest.permission.ACCESS_FINE_LOCATION);
+                } else {
+                    activity.notificationsEnabler.launch(Manifest.permission.POST_NOTIFICATIONS);
+                }
+                return;
+            }
+            if (intent.getBooleanExtra(EXTRA_RESTORE_ROUTE_MAP, false)) {
+                SwitchPreferenceCompat routeStrip = findPreference(getString(R.string.route_strip_enable));
+                if (routeStrip == null) return;
+                restoreDialogShowing = true;
+                showRouteDisclaimerDialog(routeStrip, accepted -> {
+                    restoreDialogShowing = false;
+                    intent.removeExtra(EXTRA_RESTORE_ROUTE_MAP);
+                    if (!accepted) addStayedOff(intent, getString(R.string.route_strip_enable));
+                    continueRestore();
+                });
+                return;
+            }
+            ArrayList<String> off = intent.getStringArrayListExtra(EXTRA_RESTORE_STAYED_OFF);
+            intent.removeExtra(EXTRA_RESTORE_STAYED_OFF);
+            intent.removeExtra(EXTRA_RESTORE_PERMISSIONS);
+            if (off == null || off.isEmpty()) return;
+            List<String> titles = new ArrayList<>();
+            for (String key : off) {
+                SettingsBackup.Setting setting = SettingsBackup.find(key);
+                titles.add(setting == null ? key : settingTitle(setting).toString());
+            }
+            showMessage(getString(R.string.restore_stayed_off, String.join(", ", titles)));
         }
 
         private void applyRestore(SettingsBackup.Plan plan) {
@@ -541,9 +638,15 @@ public class SettingsActivity extends AppCompatActivity {
             editor.commit();
             PassphraseSettings.addCardItemIfNew(preferences);
             Toast.makeText(getContext(), R.string.restore_done, Toast.LENGTH_SHORT).show();
-            // Like an imported layout: the route map needs the safety confirmation on this phone.
-            if (RouteDisclaimer.enforce(requireContext(), preferences)) {
-                requireActivity().getIntent().putExtra(EXTRA_SHOW_ROUTE_DISCLAIMER, true);
+            // Next (continueRestore, once the screen is recreated): the permissions the backup had, then the safety
+            // confirmation the route map needs on this phone (like an imported layout). Until then it stays off.
+            ArrayList<String> permissions = new ArrayList<>(plan.permissions);
+            boolean routeMap = RouteDisclaimer.enforce(requireContext(), preferences);
+            if (!permissions.isEmpty() || routeMap) {
+                Intent intent = requireActivity().getIntent();
+                intent.putStringArrayListExtra(EXTRA_RESTORE_PERMISSIONS, permissions);
+                intent.putExtra(EXTRA_RESTORE_ROUTE_MAP, routeMap);
+                intent.putStringArrayListExtra(EXTRA_RESTORE_STAYED_OFF, new ArrayList<>());
             }
             StateManager.updateState(state -> state);
             if (languageChanges) {
@@ -649,6 +752,12 @@ public class SettingsActivity extends AppCompatActivity {
          * leaves it off.
          */
         private void showRouteDisclaimerDialog(SwitchPreferenceCompat preference) {
+            showRouteDisclaimerDialog(preference, null);
+        }
+
+        /** As above; {@code onResult} (if any) hears whether the user accepted, once the dialog closes. */
+        private void showRouteDisclaimerDialog(SwitchPreferenceCompat preference, java.util.function.Consumer<Boolean> onResult) {
+            boolean[] accepted = {false};
             float density = getResources().getDisplayMetrics().density;
             LinearLayout content = new LinearLayout(requireContext());
             content.setOrientation(LinearLayout.VERTICAL);
@@ -678,8 +787,13 @@ public class SettingsActivity extends AppCompatActivity {
                     .setPositiveButton(R.string.route_disclaimer_accept, (d, w) -> {
                         RouteDisclaimer.accept(requireContext(), PreferenceManager.getDefaultSharedPreferences(requireContext()));
                         preference.setChecked(true);
+                        accepted[0] = true;
                     })
                     .setNegativeButton(android.R.string.cancel, null)
+                    .setOnDismissListener(d -> {
+                        // Not when a rotation or language change closes it: the recreated screen asks again.
+                        if (onResult != null && isAdded() && !requireActivity().isChangingConfigurations()) onResult.accept(accepted[0]);
+                    })
                     .show();
             Button accept = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
             accept.setEnabled(false);

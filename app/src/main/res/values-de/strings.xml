@@ -181,6 +181,8 @@
         <item quantity="other">%d Einstellungen, die diese Version nicht nutzen kann, behalten ihren Standardwert.</item>
     </plurals>
     <string name="restore_route_map_note">Die Routenkarte bleibt aus, bis du ihre Sicherheitspunkte erneut bestätigst.</string>
+    <string name="restore_permission_note">Nach dem Wiederherstellen fragt Android nach den Berechtigungen, die diese Einstellungen brauchen.</string>
+    <string name="restore_stayed_off">Diese bleiben aus: %1$s</string>
     <string name="restore_action">Wiederherstellen</string>
     <string name="restore_done">Einstellungen wiederhergestellt.</string>
     <string name="value_on">An</string>

@@ -185,6 +185,8 @@
         <item quantity="other">%d настройки, которые эта версия не может использовать, сохраняют значение по умолчанию.</item>
     </plurals>
     <string name="restore_route_map_note">Карта маршрута останется выключенной, пока ты снова не подтвердишь пункты о безопасности.</string>
+    <string name="restore_permission_note">После восстановления Android запросит разрешения, нужные этим настройкам.</string>
+    <string name="restore_stayed_off">Остались выключенными: %1$s</string>
     <string name="restore_action">Восстановить</string>
     <string name="restore_done">Настройки восстановлены.</string>
     <string name="value_on">Вкл.</string>

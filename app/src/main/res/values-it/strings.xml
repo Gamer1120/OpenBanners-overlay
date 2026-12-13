@@ -183,6 +183,8 @@
         <item quantity="other">%d impostazioni che questa versione non può usare mantengono il valore predefinito.</item>
     </plurals>
     <string name="restore_route_map_note">La mappa del percorso resta disattivata finché non confermi di nuovo i punti di sicurezza.</string>
+    <string name="restore_permission_note">Dopo il ripristino, Android chiede i permessi necessari per queste impostazioni.</string>
+    <string name="restore_stayed_off">Restano disattivati: %1$s</string>
     <string name="restore_action">Ripristina</string>
     <string name="restore_done">Impostazioni ripristinate.</string>
     <string name="value_on">Attivo</string>

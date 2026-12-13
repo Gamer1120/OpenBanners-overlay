@@ -181,6 +181,8 @@
         <item quantity="other">%d instellingen die deze versie niet kan gebruiken, houden hun standaardwaarde.</item>
     </plurals>
     <string name="restore_route_map_note">De routekaart blijft uit totdat je de veiligheidspunten opnieuw bevestigt.</string>
+    <string name="restore_permission_note">Na het herstellen vraagt Android om de toestemmingen die deze instellingen nodig hebben.</string>
+    <string name="restore_stayed_off">Deze bleven uit: %1$s</string>
     <string name="restore_action">Terugzetten</string>
     <string name="restore_done">Instellingen teruggezet.</string>
     <string name="value_on">Aan</string>

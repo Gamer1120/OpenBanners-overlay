@@ -185,6 +185,8 @@
         <item quantity="other">%d nastavení, která tato verze neumí použít, si ponechá výchozí hodnotu.</item>
     </plurals>
     <string name="restore_route_map_note">Mapa trasy zůstane vypnutá, dokud znovu nepotvrdíš její bezpečnostní body.</string>
+    <string name="restore_permission_note">Po obnovení si Android vyžádá oprávnění, která tato nastavení potřebují.</string>
+    <string name="restore_stayed_off">Zůstalo vypnuté: %1$s</string>
     <string name="restore_action">Obnovit</string>
     <string name="restore_done">Nastavení obnovena.</string>
     <string name="value_on">Zapnuto</string>

@@ -1,0 +1,1 @@
+Restoring a backup now also asks for the location and notification permissions it had, and for the route map safety confirmation, so those settings come back too.

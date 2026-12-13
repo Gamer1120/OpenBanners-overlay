@@ -183,6 +183,8 @@
         <item quantity="other">%d configurações que esta versão não pode usar mantêm o valor padrão.</item>
     </plurals>
     <string name="restore_route_map_note">O mapa da rota fica desativado até você confirmar de novo os itens de segurança.</string>
+    <string name="restore_permission_note">Depois de restaurar, o Android pede as permissões de que essas configurações precisam.</string>
+    <string name="restore_stayed_off">Ficaram desativados: %1$s</string>
     <string name="restore_action">Restaurar</string>
     <string name="restore_done">Configurações restauradas.</string>
     <string name="value_on">Ativado</string>

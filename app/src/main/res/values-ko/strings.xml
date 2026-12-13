@@ -179,6 +179,8 @@
         <item quantity="other">이 버전에서 사용할 수 없는 설정 %d개는 기본값을 유지합니다.</item>
     </plurals>
     <string name="restore_route_map_note">안전 항목을 다시 확인할 때까지 경로 지도는 꺼진 상태로 유지됩니다.</string>
+    <string name="restore_permission_note">복원 후 Android가 이 설정에 필요한 권한을 요청합니다.</string>
+    <string name="restore_stayed_off">꺼진 상태로 남은 항목: %1$s</string>
     <string name="restore_action">복원</string>
     <string name="restore_done">설정을 복원했습니다.</string>
     <string name="value_on">켜짐</string>
