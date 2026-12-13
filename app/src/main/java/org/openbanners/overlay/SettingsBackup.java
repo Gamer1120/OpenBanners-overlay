@@ -15,12 +15,17 @@ import java.util.regex.Pattern;
  * <p>
  * Every user preference is backed up with its current value (or its default), so a backup is complete, the app
  * language included ({@link AppLanguage}: the caller passes {@link AppLanguage#current} as its value, and a restore
- * applies it with {@link AppLanguage#set}). Not backed up: permission switches (location, notifications: Android decides), the route map safety confirmation (asked again
- * on the restoring phone), one-time hints, overlay progress, and the OpenBanners sign-in state.
+ * applies it with {@link AppLanguage#set}). The permission switches ({@link #PERMISSIONS}: location, notifications) are
+ * backed up as whether the permission was allowed; Android decides, so a restore never writes them: it asks Android for
+ * a permission the backup had and this phone lacks ({@link Plan#permissions}), location first, then notifications.
+ * Not backed up: the route map safety confirmation (a restore that turns the route map on asks for it on this phone,
+ * after the permissions; declined, the route map stays off), one-time hints, overlay progress, and the OpenBanners
+ * sign-in state.
  * <p>
  * Restoring copes with other app versions: keys this version doesn't know are skipped, settings missing from the
  * backup (an older app) get their default (the language keeps the current one: backups before version 60 don't have
- * it), and a value this version doesn't accept keeps the default too.
+ * it), and a value this version doesn't accept keeps the default too. Apps before version 69 list the permission
+ * switches as settings from a newer app and skip them; the server (server/overlay-backup.mjs) accepts any key.
  * Adding a preference to the app? Add it to {@link #SETTINGS} (SettingsBackupTest checks the keys against
  * constants.xml, arrays.xml and root_preferences.xml, and fails on a preference that is in neither SETTINGS nor its
  * list of what isn't backed up).
@@ -101,6 +106,14 @@ final class SettingsBackup {
             new Setting("bannergress_links", Kind.BOOLEAN, false),
             new Setting("fieldtrip_links", Kind.BOOLEAN, false)));
 
+    /**
+     * The permission switches, in the order a restore asks for them. Backed up as on when the permission was allowed
+     * (the caller passes Android's answer as the value); restoring only ever asks to turn one on, never off.
+     */
+    static final List<Setting> PERMISSIONS = Collections.unmodifiableList(Arrays.asList(
+            new Setting("location_enable", Kind.BOOLEAN, false),
+            new Setting("notifications_enable", Kind.BOOLEAN, false)));
+
     private SettingsBackup() {
     }
 
@@ -114,6 +127,13 @@ final class SettingsBackup {
 
     static Setting find(String key) {
         for (Setting setting : SETTINGS) {
+            if (setting.key.equals(key)) return setting;
+        }
+        return findPermission(key);
+    }
+
+    static Setting findPermission(String key) {
+        for (Setting setting : PERMISSIONS) {
             if (setting.key.equals(key)) return setting;
         }
         return null;
@@ -153,6 +173,7 @@ final class SettingsBackup {
         Map<String, ?> stored = upToDate(rawStored);
         Map<String, Object> settings = new LinkedHashMap<>();
         for (Setting setting : SETTINGS) settings.put(setting.key, effective(setting, stored));
+        for (Setting permission : PERMISSIONS) settings.put(permission.key, Boolean.TRUE.equals(stored.get(permission.key)));
         Object cardItems = settings.get("card_items");
         if (cardItems instanceof String && CardItems.mentionsPassphrase((String) cardItems)) {
             settings.put("card_items", CardItems.withoutPassphrase((String) cardItems));
@@ -188,7 +209,10 @@ final class SettingsBackup {
         }
     }
 
-    /** What restoring a backup would do. {@link #values} has every setting: the value to store. */
+    /**
+     * What restoring a backup would do. {@link #values} has every setting: the value to store. Permission switches
+     * aren't in it: {@link #changes} lists those that would turn on, and {@link #permissions} has their keys.
+     */
     static final class Plan {
         final Map<String, Object> values = new LinkedHashMap<>();
         final List<Change> changes = new ArrayList<>();
@@ -196,6 +220,8 @@ final class SettingsBackup {
         final List<String> unknown = new ArrayList<>();
         /** Known keys with a value this version doesn't accept: they keep the default. */
         final List<String> invalid = new ArrayList<>();
+        /** Permission switches on in the backup and off on this phone: ask Android, in this order. */
+        final List<String> permissions = new ArrayList<>();
     }
 
     static Plan plan(Map<String, ?> rawBackup, Map<String, ?> rawStored) {
@@ -206,6 +232,13 @@ final class SettingsBackup {
             if (find(key) == null) plan.unknown.add(key);
         }
         Collections.sort(plan.unknown);
+        for (Setting permission : PERMISSIONS) {
+            // Off or missing in the backup (an older app): leave the permission as it is.
+            if (Boolean.TRUE.equals(backup.get(permission.key)) && !Boolean.TRUE.equals(stored.get(permission.key))) {
+                plan.permissions.add(permission.key);
+                plan.changes.add(new Change(permission, false, true));
+            }
+        }
         for (Setting setting : SETTINGS) {
             Object value = backup.get(setting.key);
             Object current = effective(setting, stored);

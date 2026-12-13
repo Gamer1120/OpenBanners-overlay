@@ -3,6 +3,7 @@ package org.openbanners.overlay;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -92,7 +93,6 @@ public class SettingsBackupTest {
      * SettingsBackup.SETTINGS or here, so none is left out of backups by accident (as the language was until 60).
      */
     private static final List<String> NOT_BACKED_UP = Arrays.asList(
-            "location_enable", "notifications_enable", // permissions: Android decides
             "introduction", // text
             "layout_export", "layout_import", "openbanners_backup", "openbanners_restore", // actions
             "notification_progress", "notification_step_in_range", // open Android's notification settings
@@ -105,7 +105,7 @@ public class SettingsBackupTest {
     private static final List<String> PASSPHRASE_SOURCE_BUTTONS = Arrays.asList(
             "passphrase_source_none", "passphrase_source_mission", "passphrase_source_openbanners");
 
-    /** Every key on the Settings screen is either backed up or on the list of what isn't. */
+    /** Every key on the Settings screen is either backed up (a setting or a permission switch) or on the list of what isn't. */
     @Test
     public void everyPreferenceIsBackedUpOrExplicitlyNot() throws Exception {
         String screen = res("xml/root_preferences.xml");
@@ -129,6 +129,89 @@ public class SettingsBackupTest {
                     || (setting.key.equals(PassphraseSettings.SOURCE) && onScreen.containsAll(PASSPHRASE_SOURCE_BUTTONS)));
             assertFalse(setting.key, NOT_BACKED_UP.contains(setting.key));
         }
+        for (SettingsBackup.Setting permission : SettingsBackup.PERMISSIONS) {
+            assertTrue("not on the Settings screen: " + permission.key, onScreen.contains(permission.key));
+            assertNull(permission.key + " is a permission switch, not a setting a restore writes", findSetting(permission.key));
+        }
+        assertEquals(Arrays.asList("location_enable", "notifications_enable"), keys(SettingsBackup.PERMISSIONS)); // asked in this order
+    }
+
+    private static SettingsBackup.Setting findSetting(String key) {
+        for (SettingsBackup.Setting setting : SettingsBackup.SETTINGS) if (setting.key.equals(key)) return setting;
+        return null;
+    }
+
+    private static List<String> keys(List<SettingsBackup.Setting> settings) {
+        List<String> keys = new ArrayList<>();
+        for (SettingsBackup.Setting setting : settings) keys.add(setting.key);
+        return keys;
+    }
+
+    /** The permission switches are backed up as whether Android allowed them (SettingsActivity passes that). */
+    @Test
+    public void permissionSwitchesAreBackedUp() {
+        Map<String, Object> phone = new HashMap<>();
+        phone.put("location_enable", true);
+        Map<String, Object> backup = SettingsBackup.collect(phone);
+        assertEquals(true, backup.get("location_enable"));
+        assertEquals(false, backup.get("notifications_enable"));
+    }
+
+    /** Restoring asks for what the backup had and this phone lacks, location first; nothing is written for them. */
+    @Test
+    public void restoreAsksForMissingPermissionsInOrder() {
+        Map<String, Object> old = new HashMap<>();
+        old.put("location_enable", true);
+        old.put("notifications_enable", true);
+        Map<String, Object> backup = SettingsBackup.collect(old);
+        SettingsBackup.Plan plan = SettingsBackup.plan(backup, new HashMap<>());
+        assertEquals(Arrays.asList("location_enable", "notifications_enable"), plan.permissions);
+        assertTrue(plan.unknown.isEmpty());
+        assertTrue(plan.invalid.isEmpty());
+        assertFalse(plan.values.containsKey("location_enable"));
+        assertFalse(plan.values.containsKey("notifications_enable"));
+        List<String> changed = new ArrayList<>();
+        for (SettingsBackup.Change change : plan.changes) changed.add(change.setting.key + ":" + change.from + ">" + change.to);
+        assertEquals(Arrays.asList("location_enable:false>true", "notifications_enable:false>true"), changed);
+
+        // Already allowed here: nothing to ask, nothing changes.
+        Map<String, Object> allowed = new HashMap<>();
+        allowed.put("location_enable", true);
+        allowed.put("notifications_enable", true);
+        SettingsBackup.Plan same = SettingsBackup.plan(backup, allowed);
+        assertTrue(same.permissions.isEmpty());
+        assertTrue(same.changes.isEmpty());
+    }
+
+    /** Off in the backup, or a backup from before 69 without them: a restore never asks, and never turns one off. */
+    @Test
+    public void permissionsOffOrMissingInTheBackupAreLeftAlone() {
+        Map<String, Object> phone = new HashMap<>();
+        phone.put("location_enable", true);
+        Map<String, Object> off = SettingsBackup.collect(new HashMap<>());
+        assertEquals(false, off.get("location_enable"));
+        SettingsBackup.Plan plan = SettingsBackup.plan(off, phone);
+        assertTrue(plan.permissions.isEmpty());
+        assertTrue(plan.changes.isEmpty());
+
+        Map<String, Object> before69 = SettingsBackup.collect(new HashMap<>());
+        before69.remove("location_enable");
+        before69.remove("notifications_enable");
+        SettingsBackup.Plan old = SettingsBackup.plan(before69, new HashMap<>());
+        assertTrue(old.permissions.isEmpty());
+        assertTrue(old.changes.isEmpty());
+        assertTrue(old.unknown.isEmpty());
+    }
+
+    /** A route map that's on in the backup is in the plan; SettingsActivity then asks for the safety confirmation. */
+    @Test
+    public void routeMapInTheBackupIsPlannedOn() {
+        Map<String, Object> phone = new HashMap<>();
+        phone.put("route_strip_enable", true);
+        phone.put("route_disclaimer_accepted_version", 1);
+        Map<String, Object> backup = SettingsBackup.collect(phone);
+        assertFalse(backup.containsKey("route_disclaimer_accepted_version"));
+        assertEquals(true, SettingsBackup.plan(backup, new HashMap<>()).values.get("route_strip_enable"));
     }
 
     @Test
@@ -189,7 +272,8 @@ public class SettingsBackupTest {
         stored.put("location_hint_shown", true); // not a setting
         stored.put("route_disclaimer_accepted_version", 1); // asked again on the restoring phone
         Map<String, Object> backup = SettingsBackup.collect(stored);
-        assertEquals(SettingsBackup.SETTINGS.size() + 1, backup.size()); // + the old clipboard switch for older apps
+        // + the permission switches, + the old clipboard switch for older apps
+        assertEquals(SettingsBackup.SETTINGS.size() + SettingsBackup.PERMISSIONS.size() + 1, backup.size());
         assertEquals(false, backup.get("clipboard_enable"));
         assertEquals("north", backup.get("route_orientation"));
         assertEquals(true, backup.get("route_strip_enable"));

@@ -183,6 +183,8 @@
         <item quantity="other">%d paramètres que cette version ne peut pas utiliser gardent leur valeur par défaut.</item>
     </plurals>
     <string name="restore_route_map_note">La carte du parcours reste désactivée jusqu’à ce que tu confirmes à nouveau ses points de sécurité.</string>
+    <string name="restore_permission_note">Après la restauration, Android demande les autorisations dont ces paramètres ont besoin.</string>
+    <string name="restore_stayed_off">Restés désactivés : %1$s</string>
     <string name="restore_action">Restaurer</string>
     <string name="restore_done">Paramètres restaurés.</string>
     <string name="value_on">Activé</string>

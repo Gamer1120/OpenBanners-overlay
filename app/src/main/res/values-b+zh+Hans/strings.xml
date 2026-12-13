@@ -180,6 +180,8 @@
         <item quantity="other">%d 项此版本无法使用的设置将保留默认值。</item>
     </plurals>
     <string name="restore_route_map_note">在你再次确认安全须知之前，路线地图将保持关闭。</string>
+    <string name="restore_permission_note">恢复后，Android 会请求这些设置所需的权限。</string>
+    <string name="restore_stayed_off">仍保持关闭：%1$s</string>
     <string name="restore_action">恢复</string>
     <string name="restore_done">设置已恢复。</string>
     <string name="value_on">开</string>

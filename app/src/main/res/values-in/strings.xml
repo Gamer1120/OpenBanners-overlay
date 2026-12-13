@@ -180,6 +180,8 @@
         <item quantity="other">%d pengaturan yang tidak bisa dipakai versi ini tetap memakai nilai default.</item>
     </plurals>
     <string name="restore_route_map_note">Peta rute tetap mati sampai kamu mengonfirmasi poin keselamatannya lagi.</string>
+    <string name="restore_permission_note">Setelah memulihkan, Android meminta izin yang dibutuhkan pengaturan ini.</string>
+    <string name="restore_stayed_off">Tetap mati: %1$s</string>
     <string name="restore_action">Pulihkan</string>
     <string name="restore_done">Pengaturan dipulihkan.</string>
     <string name="value_on">Aktif</string>

@@ -179,6 +179,8 @@
         <item quantity="other">このバージョンで使えない設定 %d 件はデフォルトのままになります。</item>
     </plurals>
     <string name="restore_route_map_note">安全に関する項目をもう一度確認するまで、ルートマップはオフのままです。</string>
+    <string name="restore_permission_note">復元後、これらの設定に必要な権限を Android が確認します。</string>
+    <string name="restore_stayed_off">オフのままの項目: %1$s</string>
     <string name="restore_action">復元</string>
     <string name="restore_done">設定を復元しました。</string>
     <string name="value_on">オン</string>

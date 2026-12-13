@@ -185,6 +185,8 @@
         <item quantity="other">%d ustawienia, których ta wersja nie obsługuje, zachowuje wartość domyślną.</item>
     </plurals>
     <string name="restore_route_map_note">Mapa trasy pozostanie wyłączona, dopóki ponownie nie potwierdzisz punktów bezpieczeństwa.</string>
+    <string name="restore_permission_note">Po przywróceniu Android poprosi o uprawnienia potrzebne tym ustawieniom.</string>
+    <string name="restore_stayed_off">Pozostały wyłączone: %1$s</string>
     <string name="restore_action">Przywróć</string>
     <string name="restore_done">Przywrócono ustawienia.</string>
     <string name="value_on">Włączone</string>

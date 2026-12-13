@@ -195,6 +195,8 @@
         <item quantity="other">%d settings this version can\'t use keep their default.</item>
     </plurals>
     <string name="restore_route_map_note">The route map stays off until you confirm its safety points again.</string>
+    <string name="restore_permission_note">After restoring, Android asks for the permissions these settings need.</string>
+    <string name="restore_stayed_off">These stayed off: %1$s</string>
     <string name="restore_action">Restore</string>
     <string name="restore_done">Settings restored.</string>
     <string name="value_on">On</string>

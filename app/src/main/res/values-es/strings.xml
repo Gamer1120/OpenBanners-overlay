@@ -183,6 +183,8 @@
         <item quantity="other">%d ajustes que esta versión no puede usar mantienen su valor predeterminado.</item>
     </plurals>
     <string name="restore_route_map_note">El mapa de la ruta sigue desactivado hasta que vuelvas a confirmar sus puntos de seguridad.</string>
+    <string name="restore_permission_note">Después de restaurar, Android pide los permisos que necesitan estos ajustes.</string>
+    <string name="restore_stayed_off">Siguen desactivados: %1$s</string>
     <string name="restore_action">Restaurar</string>
     <string name="restore_done">Ajustes restaurados.</string>
     <string name="value_on">Activado</string>
