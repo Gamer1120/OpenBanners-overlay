@@ -2,7 +2,7 @@
 <!-- Twents (Tweants, twd), machine-translated 2026-12-20 from the Dutch; corrections welcome. -->
 <resources>
     <string name="overlayClose">Dichtdoon</string>
-    <string name="overlayCloseMarkDone">Dichtdoon en as edaan markeern</string>
+    <string name="overlayCloseMarkDone">Dichtdoon en as doan markeern</string>
     <string name="overlayNext">Volgende</string>
     <string name="overlayStart">Start</string>
     <string name="overlayLoading">An t loadn…</string>
@@ -76,8 +76,8 @@
     <string name="card_item_plus">+ (volgende missie)</string>
     <string name="card_item_next">Start / Volgende</string>
     <string name="card_item_close">Dichtdoon (allene leste missie)</string>
-    <string name="card_item_done">Dichtdoon en as edaan markeern (allene leste missie)</string>
-    <string name="card_items_last_mission_note">Bie de leste missie is Start / Volgende verstopt en stoat de beide Dichtdoon-knoppen woar ie ze hebt ezet (Dichtdoon krek noast Start / Volgende nemt die plaatse in). Dichtdoon en as edaan markeern krig altied n eegn regel. Stop in de melding döt de overlay ook altied dicht.\n\n🔑 Passphrase kump allene bie missies met n passphrase, as der n bron ekeuzn is onder Instellingn → Passphrases.</string>
+    <string name="card_item_done">Dichtdoon en as doan markeern (allene leste missie)</string>
+    <string name="card_items_last_mission_note">Bie de leste missie is Start / Volgende verstopt en stoat de beide Dichtdoon-knoppen woar ie ze hebt ezet (Dichtdoon krek noast Start / Volgende nemt die plaatse in). Dichtdoon en as doan markeern krig altied n eegn regel. Stop in de melding döt de overlay ook altied dicht.\n\n🔑 Passphrase kump allene bie missies met n passphrase, as der n bron ekeuzn is onder Instellingn → Passphrases.</string>
     <string name="card_items_keep_one">Hol op zien minst één item op de kaart, ook bie de leste missie.</string>
     <string name="card_items_reset">Resettn</string>
     <string name="preferences_layouts">Indelingn deeln</string>
