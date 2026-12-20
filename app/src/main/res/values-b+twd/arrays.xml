@@ -36,7 +36,7 @@
     </string-array>
     <string-array name="route_compass_needle_names">
         <item>Noordn</item>
-        <item>De richting woar ie hen kiekt</item>
+        <item>De richting woar iej hen kiekt</item>
     </string-array>
     <string-array name="route_compass_interval_names">
         <item>Continu</item>

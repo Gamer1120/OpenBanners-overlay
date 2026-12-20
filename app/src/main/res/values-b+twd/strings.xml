@@ -30,7 +30,7 @@
     <string name="preferences_title">Instellingn</string>
     <string name="preferences_language">Taal</string>
     <string name="language_system">Standaard van t systeem</string>
-    <string name="preferences_introduction">Met disse companion-app veur Ingress Prime holt ie de banner in de gaten woar ie noe duur loopt.\n\nUm oew veurtgang te volgn, deelt ie gewoon n bannerlink van Bannergress of OpenBanners met de app.\n\nOpenBanners Overlay is ebaseerd op Banner Overlay van The Bannergress Team en hef niks te maakn met Bannergress of Niantic.</string>
+    <string name="preferences_introduction">Met disse companion-app veur Ingress Prime holt iej de banner in de gaten woar iej noe duur loopt.\n\nUm oew veurtgang te volgn, deelt iej gewoon n bannerlink van Bannergress of OpenBanners met de app.\n\nOpenBanners Overlay is ebaseerd op Banner Overlay van The Bannergress Team en hef niks te maakn met Bannergress of Niantic.</string>
     <string name="preferences_location">Locatie</string>
     <string name="preferences_location_enable">Locatie gebruukn</string>
     <string name="location_off_hint">Gin toegang tut de locatie: asstandn en oew positie blievt leeg. Instellingn → Locatie gebruukn.</string>
@@ -49,7 +49,7 @@
     <string name="passphrase_source_openbanners_summary">Passphrases edeeld duur aandere speulers. Downloadt de passphrases van disse banner van openbanners.org.</string>
     <string name="preferences_passphrase_fallback">Missienummer gebruukn as der gin passphrase bekend is</string>
     <string name="preferences_passphrase_autocopy">Automatisch kopieern as ik noar n missie goa (de eerste passphrase as der mear as een bint)</string>
-    <string name="preferences_passphrase_autocopy_summary">Een passphrase bie n latere portal wördt opniej ekopieerd as ie bie dat portal ankomt (hoogstens eenmoal per menuut per portal). Komt ie bie mear portals tegelieke an, dan wördt allene de eerste ekopieerd</string>
+    <string name="preferences_passphrase_autocopy_summary">Een passphrase bie n latere portal wördt opniej ekopieerd as iej bie dat portal ankomt (hoogstens eenmoal per menuut per portal). Komt iej bie mear portals tegelieke an, dan wördt alleen de eerste ekopieerd</string>
     <string name="passphrase_button">🔑 Passphrase</string>
     <string name="passphrase_copied">✓ Ekopieerd</string>
     <string name="passphrase_copied_mission_number">✓ Ekopieerd (missienummer)</string>
@@ -61,7 +61,7 @@
     <string name="passphrase_copy_mission_number">Missienummer kopieern</string>
     <string name="passphrase_alternatives">Aandere antwoordn:</string>
     <string name="passphrase_clip_label">Passphrase</string>
-    <string name="card_item_passphrase">🔑 Passphrase (allene missies met n passphrase)</string>
+    <string name="card_item_passphrase">🔑 Passphrase (alleen missies met n passphrase)</string>
     <string name="preferences_card">Missiekaart</string>
     <string name="preferences_card_items">Knoppen en de volgorde</string>
     <string name="preferences_card_layout">Indeling</string>
@@ -75,9 +75,9 @@
     <string name="card_item_counter">Missieteller</string>
     <string name="card_item_plus">+ (volgende missie)</string>
     <string name="card_item_next">Start / Volgende</string>
-    <string name="card_item_close">Dichtdoon (allene leste missie)</string>
-    <string name="card_item_done">Dichtdoon en as doan markeern (allene leste missie)</string>
-    <string name="card_items_last_mission_note">Bie de leste missie is Start / Volgende verstopt en stoat de beide Dichtdoon-knoppen woar ie ze hebt ezet (Dichtdoon krek noast Start / Volgende nemt die plaatse in). Dichtdoon en as doan markeern krig altied n eegn regel. Stop in de melding döt de overlay ook altied dicht.\n\n🔑 Passphrase kump allene bie missies met n passphrase, as der n bron ekeuzn is onder Instellingn → Passphrases.</string>
+    <string name="card_item_close">Dichtdoon (alleen leste missie)</string>
+    <string name="card_item_done">Dichtdoon en as doan markeern (alleen leste missie)</string>
+    <string name="card_items_last_mission_note">Bie de leste missie is Start / Volgende verstopt en stoat de beide Dichtdoon-knoppen woar iej ze hebt ezet (Dichtdoon krek noast Start / Volgende nemt die plaatse in). Dichtdoon en as doan markeern krig altied n eegn regel. Stop in de melding döt de overlay ook altied dicht.\n\n🔑 Passphrase kump alleen bie missies met n passphrase, as der n bron ekeuzn is onder Instellingn → Passphrases.</string>
     <string name="card_items_keep_one">Hol op zien minst één item op de kaart, ook bie de leste missie.</string>
     <string name="card_items_reset">Resettn</string>
     <string name="preferences_layouts">Indelingn deeln</string>
@@ -99,10 +99,10 @@
     <string name="layout_error_invalid_value">De indeling hef n ongeldige weerde veur “%s”.</string>
     <string name="preferences_route_strip">Routekaart</string>
     <string name="preferences_route_strip_enable">Routekaart bovnan t scherm loatn zeen</string>
-    <string name="route_disclaimer_title">Veurdat ie de routekaart anzet</string>
-    <string name="route_disclaimer_intro">De routekaart let oew route bovnan t scherm zeen terwiel ie speult. Lees en bevestig ieder punt:</string>
+    <string name="route_disclaimer_title">Veurdat iej de routekaart anzet</string>
+    <string name="route_disclaimer_intro">De routekaart let oew route bovnan t scherm zeen terwiel iej speult. Lees en bevestig ieder punt:</string>
     <string name="route_disclaimer_attention">Ik begriep dat kiekn noar de routekaart, en mien volgende aofslagn plann, mien andacht aofleidt van wat der um mie hen gebeurt.</string>
-    <string name="route_disclaimer_when_safe">Ik kiek allene noar de kaart as t veilig is, en stop eerst as ik um good mot bekiekn. Ik gebruuk um nooit bie t oaverstekn, fietsn of autoriedn.</string>
+    <string name="route_disclaimer_when_safe">Ik kiek alleen noar de kaart as t veilig is, en stop eerst as ik um good mot bekiekn. Ik gebruuk um nooit bie t oaverstekn, fietsn of autoriedn.</string>
     <string name="route_disclaimer_responsible">Ik bin zelf verantwoordelik veur mien veiligheid en blief lettn op verkeer, obstakels en aandere mensn.</string>
     <string name="route_disclaimer_own_risk">Ik gebruuk disse overlay op eegn risico. De ontwikkelaars nemt gin verantwoordelikheid veur letsel, schade of aander nadeel duur t gebruuk dervan.</string>
     <string name="route_disclaimer_accept">Routekaart anzetn</string>
@@ -110,7 +110,7 @@
     <string name="preferences_route_color_other">Kleur van missies dee nog koomt</string>
     <string name="preferences_route_color_done">Kleur van stappen dee kloar bint</string>
     <string name="preferences_route_show_whole_banner">De hele banner loatn zeen</string>
-    <string name="preferences_route_show_whole_banner_summary">Ook kloare en komende missies tekenn, nich allene de huudige missie</string>
+    <string name="preferences_route_show_whole_banner_summary">Ook kloare en komende missies tekenn, nich alleen de huudige missie</string>
     <string name="preferences_route_hack_range">Cirkel van 40 meter um de gebruker hen tekenn</string>
     <string name="preferences_route_hack_range_summary">Let zeen welke portals binnen hackbereik ligt</string>
     <string name="preferences_route_any_order_line">Liene bie missies in vrieje volgorde</string>
@@ -132,7 +132,7 @@
     <string name="preferences_privacy">Privacybeleid</string>
     <string name="preferences_source">Broncode</string>
     <string name="preferences_version">Versie</string>
-    <string name="preferences_ingress_only">Allene bovn Ingress loatn zeen</string>
+    <string name="preferences_ingress_only">Alleen bovn Ingress loatn zeen</string>
     <string name="preferences_ingress_only_summary">Verstop de overlay as der n aandere app op de veurgrond steet. n Link deeln opent Ingress. Hef Gebruikstoegang neudig.</string>
     <string name="preferences_ingress_only_no_access">Gebruikstoegang steet oet, dus de overlay is altied te zeen. Zet dit oet en weer an um toegang te geevn.</string>
     <string name="preferences_links">Links</string>
@@ -156,11 +156,11 @@
     <string name="preferences_backup">Backup maakn bie OpenBanners</string>
     <string name="preferences_backup_summary">Disse instellingn opsloan bie oew Bannergress-account op openbanners.org</string>
     <string name="preferences_restore">Trugzetn vanoet OpenBanners</string>
-    <string name="preferences_restore_summary">Krieg oew instellingn trugge op disse of n neie telefoon. Ie zeet eerst wat der verandert.</string>
+    <string name="preferences_restore_summary">Krieg oew instellingn trugge op disse of n neie telefoon. Iej zeet eerst wat der verandert.</string>
     <string name="backup_start_title">Backup maakn bie OpenBanners</string>
     <string name="backup_start_message">Oew instellingn veur overlay, missiekaart, routekaart, kompas en passphrases wördt opsloagn bie oew Bannergress-account op openbanners.org en vervangt n eventuele eerdere backup. Oew locatie, veurtgang en rechtn goat nich met.\n\nOew browser geet open: meld oe doar an met Bannergress en tik op Toestoan.</string>
     <string name="restore_start_title">Trugzetn vanoet OpenBanners</string>
-    <string name="restore_start_message">Oew browser geet open: meld oe doar an met Bannergress en tik op Toestoan. As ie hier trugge bint, zeet ie wat der zol verandern veurdat der wat wördt trugezet.</string>
+    <string name="restore_start_message">Oew browser geet open: meld oe doar an met Bannergress en tik op Toestoan. As iej hier trugge bint, zeet iej wat der zol verandern veurdat der wat wördt trugezet.</string>
     <string name="account_continue">Doorgoan</string>
     <string name="account_working">In contact met openbanners.org…</string>
     <string name="account_link_expired">Disse anmelding heurt nich bie de anmelding dee hier estart is, of is verloopn. Perbeer t nog n keer.</string>
@@ -181,7 +181,7 @@
         <item quantity="one">%d instelling dee disse versie nich kan gebruukn, holdt de standaardweerde.</item>
         <item quantity="other">%d instellingn dee disse versie nich kan gebruukn, holdt eer standaardweerde.</item>
     </plurals>
-    <string name="restore_route_map_note">De routekaart blif oet tut ie de veiligheidspuntn opniej bevestigt.</string>
+    <string name="restore_route_map_note">De routekaart blif oet tut iej de veiligheidspuntn opniej bevestigt.</string>
     <string name="restore_permission_note">Noa t trugzetn vrög Android um de toestemmingn dee disse instellingn neudig hebt.</string>
     <string name="restore_stayed_off">Disse bleevn oet: %1$s</string>
     <string name="restore_action">Trugzetn</string>
