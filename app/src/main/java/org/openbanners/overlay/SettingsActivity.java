@@ -660,7 +660,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         private String backupDate(String iso) {
             try {
-                return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date.from(Instant.parse(iso)));
+                return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, AppLanguage.formatLocale(requireContext())).format(Date.from(Instant.parse(iso)));
             } catch (RuntimeException e) {
                 return iso;
             }

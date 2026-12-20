@@ -19,6 +19,7 @@
         <item>繁體中文</item>
         <item>한국어</item>
         <item>Bahasa Indonesia</item>
+        <item>Tweants</item>
     </string-array>
     <string-array name="language_values" translatable="false">
         <item>system</item>
@@ -38,6 +39,7 @@
         <item>zh-Hant</item>
         <item>ko</item>
         <item>id</item>
+        <item>twd</item>
     </string-array>
     <string-array name="route_color_names">
         <item>Yellow</item>
