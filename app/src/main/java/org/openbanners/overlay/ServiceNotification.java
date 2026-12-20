@@ -72,7 +72,7 @@ final class ServiceNotification {
         } else {
             double totalDistance = DistanceCalculation.getTotalDistance(state.banner);
             double remainingDistance = DistanceCalculation.getRemainingDistance(state.banner, state.currentMission, state.currentMissionVisitedStepIndexes, state.currentLocation);
-            String text = context.getString(R.string.notificationRemaining, remainingDistance / 1_000, totalDistance / 1_000);
+            String text = String.format(AppLanguage.formatLocale(context), context.getString(R.string.notificationRemaining), remainingDistance / 1_000, totalDistance / 1_000);
             if (compassCorrection) {
                 text += "\n" + compassCorrectionText(context, state.headingOffset);
             }

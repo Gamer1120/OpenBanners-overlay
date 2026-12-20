@@ -29,7 +29,13 @@ final class AppLanguage {
     static final String KEY = "app_language";
 
     /** Language tags offered, in the order of openbanners.org (English first). Same as arrays.xml language_values. */
-    static final String[] TAGS = {"en", "nl", "de", "fr", "es", "it", "pt", "pl", "cs", "ru", "uk", "ja", "zh-Hans", "zh-Hant", "ko", "id"};
+    static final String[] TAGS = {"en", "nl", "de", "fr", "es", "it", "pt", "pl", "cs", "ru", "uk", "ja", "zh-Hans", "zh-Hant", "ko", "id", "twd"};
+
+    /**
+     * Languages without their own ICU/CLDR data format numbers and dates like this one (twd = Twents, written in
+     * the Netherlands like Dutch); Android would otherwise use the root locale (1.5 km instead of 1,5 km).
+     */
+    private static final String[][] FORMAT_FALLBACK = {{"twd", "nl"}};
 
     private AppLanguage() {
     }
@@ -66,6 +72,19 @@ final class AppLanguage {
         Configuration configuration = new Configuration(base.getResources().getConfiguration());
         configuration.setLocales(new LocaleList(Locale.forLanguageTag(tag)));
         return base.createConfigurationContext(configuration);
+    }
+
+    /** The locale for formatting numbers and dates in {@code context}'s language (see {@link #FORMAT_FALLBACK}). */
+    static Locale formatLocale(Context context) {
+        return formatLocale(context.getResources().getConfiguration().getLocales().get(0));
+    }
+
+    static Locale formatLocale(Locale locale) {
+        if (locale == null) return Locale.getDefault();
+        for (String[] pair : FORMAT_FALLBACK) {
+            if (pair[0].equals(locale.getLanguage())) return Locale.forLanguageTag(pair[1]);
+        }
+        return locale;
     }
 
     /** The offered tag for a locale (zh-TW → zh-Hant, in → id, pt-BR → pt), or {@link #SYSTEM} if none fits. */

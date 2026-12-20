@@ -589,7 +589,7 @@ class OverlayView extends FrameLayout {
             return;
         }
         navigateTarget = target;
-        buttonNavigate.setText(getContext().getString(R.string.overlay_navigate, target.meters / 1_000));
+        buttonNavigate.setText(String.format(AppLanguage.formatLocale(getContext()), getContext().getString(R.string.overlay_navigate), target.meters / 1_000));
         if (!shown) buttonNavigate.setVisibility(View.VISIBLE);
     }
 

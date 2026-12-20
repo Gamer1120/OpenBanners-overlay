@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Twents (Tweants, twd), machine-translated 2026-12-20 from the Dutch; corrections welcome. -->
+<resources>
+    <string-array name="route_color_names">
+        <item>Geel</item>
+        <item>Oranje</item>
+        <item>Rood</item>
+        <item>Roze</item>
+        <item>Paars</item>
+        <item>Blauw</item>
+        <item>Cyaan</item>
+        <item>Greun</item>
+        <item>Limoen</item>
+        <item>Wit</item>
+        <item>Gries</item>
+    </string-array>
+    <string-array name="card_layout_names">
+        <item>Twee riegn</item>
+        <item>Een riege (breed)</item>
+        <item>Een kolom (hoog)</item>
+    </string-array>
+    <string-array name="card_size_names">
+        <item>Klein</item>
+        <item>Normaal</item>
+        <item>Groot</item>
+        <item>Extra groot</item>
+    </string-array>
+    <string-array name="route_orientation_names">
+        <item>Noordn bovn</item>
+        <item>Kompas volgn</item>
+    </string-array>
+    <string-array name="route_any_order_line_names">
+        <item>Estreept</item>
+        <item>Estippeld</item>
+        <item>Gin</item>
+    </string-array>
+    <string-array name="route_compass_needle_names">
+        <item>Noordn</item>
+        <item>De richting woar ie hen kiekt</item>
+    </string-array>
+    <string-array name="route_compass_interval_names">
+        <item>Continu</item>
+        <item>Iedere 0,5 seconde</item>
+        <item>Iedere seconde</item>
+        <item>Iedere 2 secondn</item>
+        <item>Iedere 5 secondn</item>
+    </string-array>
+    <string-array name="navigate_distance_names">
+        <item>500 m</item>
+        <item>1 km</item>
+        <item>2 km</item>
+        <item>5 km</item>
+        <item>10 km</item>
+    </string-array>
+</resources>
